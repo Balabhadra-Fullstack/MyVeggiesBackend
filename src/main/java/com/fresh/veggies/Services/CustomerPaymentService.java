@@ -51,14 +51,22 @@ public class CustomerPaymentService {
 				.orElseThrow(() -> new RuntimeException("Customer payment not found with id: " + id));
 	}
 
-	public CustomerPayment updateCustomerPayment(Long id, CustomerPayment customerPayment) {
-		CustomerPayment existingPayment = getCustomerPaymentById(id);
-		existingPayment.setCustomer(customerPayment.getCustomer());
-		existingPayment.setPaymentAmount(customerPayment.getPaymentAmount());
-		existingPayment.setPaymentMethod(customerPayment.getPaymentMethod());
-		existingPayment.setPaymentDateTime(customerPayment.getPaymentDateTime());
-		return customerPaymentRepository.save(existingPayment);
-	}
+	public CustomerPayment updateCustomerPayment(
+        Long paymentId, CustomerpaymentReq request) {
+
+    CustomerPayment existingPayment = getCustomerPaymentById(paymentId);
+
+    Customer customer = customerRepository.findById(request.getId())
+            .orElseThrow(() -> new CustomerNotFoundException(
+                    "Customer not found with id: " + request.getId()));
+
+    existingPayment.setCustomer(customer);
+    existingPayment.setPaymentAmount(request.getPaymentamount());
+    existingPayment.setPaymentMethod(request.getPaymentmethod());
+    existingPayment.setPaymentDateTime(request.getPaymenttime());
+
+    return customerPaymentRepository.save(existingPayment);
+}
 
 	public void deleteCustomerPayment(Long id) {
 		customerPaymentRepository.delete(getCustomerPaymentById(id));

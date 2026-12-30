@@ -57,11 +57,12 @@ public class SupplierPaymentController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<ApiResponse<SupplierPayment>> updateSupplierPayment(
+    public ResponseEntity<ApiResponse<SupplierPaymentResponseDTO>> updateSupplierPayment(
             @PathVariable Long id,
-            @Valid @RequestBody SupplierPayment supplierPayment) {
-        SupplierPayment updatedPayment = supplierPaymentService.updateSupplierPayment(id, supplierPayment);
-        return ResponseEntity.ok(new ApiResponse<>("Supplier payment updated successfully", updatedPayment));
+            @Valid @RequestBody SupplierpaymentReq request) {
+        SupplierPayment updatedPayment = supplierPaymentService.updateSupplierPayment(id, request);
+        SupplierPaymentResponseDTO response = supplierPaymentService.convertToDTO(updatedPayment);
+        return ResponseEntity.ok(new ApiResponse<>("Supplier payment updated successfully", response));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -82,8 +83,9 @@ public class SupplierPaymentController {
         return ResponseEntity.ok(paymentsPage);
     }
     @GetMapping("/getbypaymentid/{paymentId}")
-   public ResponseEntity<SupplierPayment> getByPaymentId(@PathVariable Long paymentId){
-        SupplierPayment payment=supplierPaymentService.getByPaymentId(paymentId);
+   public ResponseEntity<SupplierPaymentResponseDTO> getByPaymentId(@PathVariable Long paymentId){
+        SupplierPaymentResponseDTO payment=supplierPaymentService.getByPaymentId(paymentId);
+        
         return ResponseEntity.ok(payment);
     }
 }

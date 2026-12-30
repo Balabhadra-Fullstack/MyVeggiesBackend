@@ -45,13 +45,16 @@ public class SupplierPaymentService {
                 .orElseThrow(() -> new RuntimeException("Supplier payment not found with id: " + id));
     }
 
-    public SupplierPayment updateSupplierPayment(Long id, SupplierPayment supplierPayment) {
-        SupplierPayment existingPayment = getSupplierPaymentById(id);
+    public SupplierPayment updateSupplierPayment(Long paymentId, SupplierpaymentReq request) {
+        SupplierPayment existingPayment = getSupplierPaymentById(paymentId);
+        Supplier supplier = repo.findById(request.getId())
+                .orElseThrow(() -> new SupplierNotFoundException(
+                        "Supplier Not Found With This Id" + request.getId()));
 
-        existingPayment.setSupplier(supplierPayment.getSupplier());
-        existingPayment.setPaymentAmount(supplierPayment.getPaymentAmount());
-        existingPayment.setPaymentMethod(supplierPayment.getPaymentMethod());
-        existingPayment.setPaymentDateTime(supplierPayment.getPaymentDateTime());
+        existingPayment.setSupplier(supplier);
+        existingPayment.setPaymentAmount(request.getPaymentamount());
+        existingPayment.setPaymentMethod(request.getPaymentmethod());
+        existingPayment.setPaymentDateTime(request.getPaymenttime());
 
         return supplierPaymentRepository.save(existingPayment);
     }
@@ -80,7 +83,8 @@ public class SupplierPaymentService {
         Page<SupplierPayment> paymentsPage = supplierPaymentRepository.findBySupplierIdAndPaymentDateTimeBetweenOrderByPaymentDateTimeDesc(supplierId, startDate, endDate, pageable);
         return paymentsPage.map(this::convertToDTO);
     }
-    public SupplierPayment getByPaymentId(Long paymenId){
-        return supplierPaymentRepository.findById(paymenId).orElseThrow(()->new RuntimeException("Supplier Payment Not Found With This Id"+paymenId));
+    public SupplierPaymentResponseDTO getByPaymentId(Long paymentId){
+        SupplierPayment payment = supplierPaymentRepository.findById(paymentId).orElseThrow(()->new RuntimeException("Supplier Payment Not Found With This Id"+paymentId));
+        return convertToDTO(payment);
     }
 }

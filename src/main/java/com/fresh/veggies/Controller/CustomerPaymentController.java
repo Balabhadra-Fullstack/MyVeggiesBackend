@@ -60,13 +60,20 @@ public class CustomerPaymentController {
         return ResponseEntity.ok(customerPaymentService.getCustomerPaymentById(id));
     }
 
-    @PutMapping("/update/{id}")
-    public ResponseEntity<ApiResponse<CustomerPayment>> updateCustomerPayment(
-            @PathVariable Long id,
-            @Valid @RequestBody CustomerPayment customerPayment) {
-        CustomerPayment updatedPayment = customerPaymentService.updateCustomerPayment(id, customerPayment);
-        return ResponseEntity.ok(new ApiResponse<>("Customer payment updated successfully", updatedPayment));
-    }
+ @PutMapping("/update/{id}")
+public ResponseEntity<ApiResponse<CustomerPaymentResponseDto>> updateCustomerPayment(
+        @PathVariable Long id,
+        @Valid @RequestBody CustomerpaymentReq request) {
+
+    CustomerPayment updatedPayment =
+            customerPaymentService.updateCustomerPayment(id, request);
+
+    CustomerPaymentResponseDto response =
+            customerPaymentService.convertToDTO(updatedPayment);
+
+    return ResponseEntity.ok(
+            new ApiResponse<>("Customer payment updated successfully", response));
+}
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<ApiResponse<String>> deleteCustomerPayment(@PathVariable Long id) {
