@@ -39,6 +39,7 @@ private String truckNumber;
 @OneToMany(mappedBy = "commissionPurchase", cascade = CascadeType.ALL, orphanRemoval = true)
 private List<CommissionPurchaseItems> items = new ArrayList<>();
 private BigDecimal commissionRate;
+private BigDecimal totalVegetableAmount;
 private BigDecimal truckCharges;
 private BigDecimal laborCharges;
 private LocalDate purchaseDate;

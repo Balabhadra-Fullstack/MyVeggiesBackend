@@ -12,7 +12,11 @@ import lombok.Setter;
 @AllArgsConstructor 
 public class CommissionResItemsDTO {
     public String vegetablename;
+    public String vegetableNameInOdia;
     public BigDecimal quantity;
+    public BigDecimal pocket;
+    public String units;
+    public BigDecimal perPocketLaborCharges;
     public BigDecimal rate;
     public BigDecimal amount;
 }

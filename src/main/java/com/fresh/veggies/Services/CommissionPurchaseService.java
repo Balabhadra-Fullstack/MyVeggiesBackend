@@ -91,13 +91,13 @@ public class CommissionPurchaseService {
     private void applyRequest(CommissionPurchase commissionPurchase, CommisionRequest request) {
         commissionPurchase.setCommissionRate(valueOrZero(request.getCommissionRate()));
         commissionPurchase.setTruckCharges(valueOrZero(request.getTruckcharges()));
-        commissionPurchase.setLaborCharges(valueOrZero(request.getLaborCharges()));
         commissionPurchase.setOtherCharges(valueOrZero(request.getOtherCharges()));
         commissionPurchase.setTruckNumber(request.getTruckNumber());
         commissionPurchase.setPurchaseDate(request.getDate());
         commissionPurchase.getItems().clear();
 
         BigDecimal itemTotal = BigDecimal.ZERO;
+        BigDecimal totalLaborCharges = BigDecimal.ZERO;
         for (CommissionPurchaseItemDTO itemDTO : request.getItems()) {
             Vegetable vegetable = vegetableRepo.findById(itemDTO.getVegetableId())
                     .orElseThrow(() -> new RuntimeException(
@@ -108,13 +108,21 @@ public class CommissionPurchaseService {
             item.setCommissionPurchase(commissionPurchase);
             item.setVegetable(vegetable);
             item.setQuantity(itemDTO.getQuantity());
+            item.setPocket(itemDTO.getPocket());
+            item.setUnits(itemDTO.getUnits());
+            item.setPerPocketLaborCharges(itemDTO.getPerPocketLaborCharges());
             item.setRate(itemDTO.getRate());
             item.setAmount(amount);
             commissionPurchase.getItems().add(item);
             itemTotal = itemTotal.add(amount);
+            BigDecimal itemLaborCharges = itemDTO.getPocket()
+                    .multiply(itemDTO.getPerPocketLaborCharges());
+            totalLaborCharges = totalLaborCharges.add(itemLaborCharges);
         }
 
         BigDecimal commission = itemTotal.multiply(commissionPurchase.getCommissionRate()).divide(ONE_HUNDRED);
+        commissionPurchase.setTotalVegetableAmount(itemTotal);
+        commissionPurchase.setLaborCharges(totalLaborCharges);
         BigDecimal charges = commissionPurchase.getTruckCharges()
                 .add(commissionPurchase.getLaborCharges())
                 .add(commissionPurchase.getOtherCharges());
@@ -138,7 +146,11 @@ public class CommissionPurchaseService {
         response.setSuppliername(purchase.getSupplier().getName());
         response.setTrucknumber(purchase.getTruckNumber());
         response.setCommission(purchase.getCommissionRate());
+        response.setCommissionAmount(valueOrZero(purchase.getTotalVegetableAmount())
+                .multiply(valueOrZero(purchase.getCommissionRate()))
+                .divide(ONE_HUNDRED));
         response.setDate(purchase.getPurchaseDate());
+        response.setTotalvegetableamount(purchase.getTotalVegetableAmount());
         response.setTruckcharges(purchase.getTruckCharges());
         response.setLabourcharges(purchase.getLaborCharges());
         response.setOthercharges(purchase.getOtherCharges());
@@ -149,8 +161,12 @@ public class CommissionPurchaseService {
     .<CommissionResItemsDTO>map(item -> {
         CommissionResItemsDTO itemDTO = new CommissionResItemsDTO();
 
-        itemDTO.setVegetablename(item.getVegetable().getOdianame());
+        itemDTO.setVegetablename(item.getVegetable().getName());
+        itemDTO.setVegetableNameInOdia(item.getVegetable().getOdianame());
         itemDTO.setQuantity(item.getQuantity());
+        itemDTO.setPocket(item.getPocket());
+        itemDTO.setUnits(item.getUnits());
+        itemDTO.setPerPocketLaborCharges(item.getPerPocketLaborCharges());
         itemDTO.setRate(item.getRate());
         itemDTO.setAmount(item.getAmount());
 

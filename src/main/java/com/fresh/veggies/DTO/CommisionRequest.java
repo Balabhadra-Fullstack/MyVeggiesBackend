@@ -39,10 +39,6 @@ public class CommisionRequest {
 
     @DecimalMin(value = "0.0", message = "Truck charges cannot be negative")
     private BigDecimal truckcharges;
-
-    @DecimalMin(value = "0.0", message = "Labor charges cannot be negative")
-    private BigDecimal laborCharges;
-
     @DecimalMin(value = "0.0", message = "Other charges cannot be negative")
     private BigDecimal otherCharges;
 }

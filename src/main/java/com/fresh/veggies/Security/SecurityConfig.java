@@ -95,7 +95,7 @@ public class SecurityConfig {
 
         CorsConfiguration cors = new CorsConfiguration();
 
-        cors.setAllowedOrigins(List.of("http://localhost:4200"));
+        cors.setAllowedOrigins(List.of("http://localhost:4200","http://localhost"));
 
         cors.setAllowedHeaders(List.of(
                 "Authorization",

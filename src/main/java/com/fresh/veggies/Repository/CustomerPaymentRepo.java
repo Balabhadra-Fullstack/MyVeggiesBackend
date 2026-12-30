@@ -11,6 +11,11 @@ import com.fresh.veggies.Entity.CustomerPayment;
 
 public interface CustomerPaymentRepo extends JpaRepository<CustomerPayment, Long> {
     List<CustomerPayment> findByCustomerId(Long customerId);
+    List<CustomerPayment> findByCustomerIdOrderByPaymentDateTimeAscIdAsc(Long customerId);
+    List<CustomerPayment> findByCustomerIdAndPaymentDateTimeBeforeOrderByPaymentDateTimeAscIdAsc(
+            Long customerId, LocalDate startDate);
+    List<CustomerPayment> findByCustomerIdAndPaymentDateTimeBetweenOrderByPaymentDateTimeAscIdAsc(
+            Long customerId, LocalDate startDate, LocalDate endDate);
     List<CustomerPayment> findTop3ByCustomerIdOrderByPaymentDateTimeDesc(Long customerId);
     Page<CustomerPayment> findByCustomerIdAndPaymentDateTimeBetweenOrderByPaymentDateTimeDesc(
             Long customerId, LocalDate startDate, LocalDate endDate, Pageable pageable);

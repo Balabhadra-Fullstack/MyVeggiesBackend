@@ -9,7 +9,10 @@ import lombok.Setter;
 @Setter
 public class PurcahseItemResDTO {
     private String vegetableName;
+    private String vegetableNameInOdia;
 private BigDecimal kg;
+private BigDecimal pocket;
+private String units;
 private BigDecimal purchasePrice;
 private BigDecimal totalAmount;
 }

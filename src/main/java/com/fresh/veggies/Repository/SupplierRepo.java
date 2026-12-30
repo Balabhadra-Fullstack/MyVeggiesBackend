@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.fresh.veggies.DTO.SupplierMoneyCalculationRes;
+import com.fresh.veggies.DTO.supplierCommissionMoneyCalcu;
 import com.fresh.veggies.Entity.Supplier;
 
 public interface SupplierRepo extends JpaRepository<Supplier, Long> {
@@ -48,6 +49,44 @@ public interface SupplierRepo extends JpaRepository<Supplier, Long> {
     WHERE LOWER(s.name) LIKE LOWER(CONCAT(:name, '%'))
 """)
     List<SupplierMoneyCalculationRes> searchSupplier(
+            @Param("name") String name
+    );
+
+  @Query("""
+    SELECT new com.fresh.veggies.DTO.supplierCommissionMoneyCalcu(
+        s.name,
+        s.id,
+        s.mobileNumber,
+        COALESCE(
+            (SELECT SUM(cp.supplierpayableAmount)
+             FROM CommissionPurchase cp
+             WHERE cp.supplier.id = s.id),
+            0
+        ),
+        COALESCE(
+            (SELECT SUM(scp.paymentAmount)
+             FROM SupplierCommissionPayment scp
+             WHERE scp.supplier.id = s.id),
+            0
+        ),
+        COALESCE(
+            (SELECT SUM(cp.supplierpayableAmount)
+             FROM CommissionPurchase cp
+             WHERE cp.supplier.id = s.id),
+            0
+        )
+        -
+        COALESCE(
+            (SELECT SUM(scp.paymentAmount)
+             FROM SupplierCommissionPayment scp
+             WHERE scp.supplier.id = s.id),
+            0
+        )
+    )
+    FROM Supplier s
+    WHERE LOWER(s.name) LIKE LOWER(CONCAT(:name, '%'))
+""")
+    List<supplierCommissionMoneyCalcu> searchCommissionpayment(
             @Param("name") String name
     );
 

@@ -32,14 +32,17 @@ public class SaleItems {
     @JoinColumn(name = "vegitable_id",nullable = false)
     private Vegetable vegitable;
     private BigDecimal kg;
+    private BigDecimal pocket;
     private BigDecimal price;
+    private String units;
     private BigDecimal Totalunitprice;
 
-    public SaleItems(Long id, Sale sale, Vegetable vegitable, BigDecimal kg, BigDecimal price, BigDecimal totalunitprice) {
+    public SaleItems(Long id, Sale sale, Vegetable vegitable, BigDecimal kg, BigDecimal pocket, BigDecimal price, BigDecimal totalunitprice) {
         this.id = id;
         this.sale = sale;
         this.vegitable = vegitable;
         this.kg = kg;
+        this.pocket = pocket;
         this.price = price;
         this.Totalunitprice = totalunitprice;
     }

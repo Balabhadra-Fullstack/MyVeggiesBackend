@@ -38,15 +38,20 @@ public class PurchaseItems {
 
     private BigDecimal kg;
 
+    private BigDecimal pocket;
+
     private BigDecimal purchasePrice;
+    
+    private String units;
 
     private BigDecimal totalAmount;
 
-    public PurchaseItems(Long id, Purchase purchase, Vegetable vegetable, BigDecimal kg, BigDecimal purchasePrice, BigDecimal totalAmount) {
+    public PurchaseItems(Long id, Purchase purchase, Vegetable vegetable, BigDecimal kg, BigDecimal pocket, BigDecimal purchasePrice, BigDecimal totalAmount) {
         this.id = id;
         this.purchase = purchase;
         this.vegetable = vegetable;
         this.kg = kg;
+        this.pocket = pocket;
         this.purchasePrice = purchasePrice;
         this.totalAmount = totalAmount;
     }

@@ -1,6 +1,9 @@
 package com.fresh.veggies;
 
 import com.fresh.veggies.DTO.SaleRequest;
+import com.fresh.veggies.DTO.CommisionRequest;
+import com.fresh.veggies.DTO.CommissionPurchaseItemDTO;
+import com.fresh.veggies.DTO.CommissionResponse;
 import com.fresh.veggies.DTO.addVeggies;
 import com.fresh.veggies.Entity.*;
 import com.fresh.veggies.Repository.*;
@@ -48,6 +51,12 @@ class CrudServicesTest {
     private CustomerRepo customerRepo;
 
     @Mock
+    private CommissionPurchaseRepo commissionPurchaseRepo;
+
+    @Mock
+    private SupplierRepo supplierRepo;
+
+    @Mock
     private CrateEntryRepo crateEntryRepo;
 
     @InjectMocks
@@ -63,6 +72,44 @@ class CrudServicesTest {
 
     @InjectMocks
     private SaleService saleService;
+
+    @InjectMocks
+    private CommissionPurchaseService commissionPurchaseService;
+
+    @Test
+    void addCommissionPurchase_shouldCalculateLaborChargesFromItemValues() {
+        Supplier supplier = new Supplier();
+        Vegetable vegetable = new Vegetable();
+        CommissionPurchaseItemDTO item = new CommissionPurchaseItemDTO();
+        item.setVegetableId(1L);
+        item.setQuantity(new BigDecimal("5"));
+        item.setPocket(new BigDecimal("3"));
+        item.setUnits("crate");
+        item.setPerPocketLaborCharges(new BigDecimal("4"));
+        item.setRate(new BigDecimal("10"));
+
+        CommisionRequest request = new CommisionRequest();
+        request.setSupplierId(1L);
+        request.setDate(LocalDate.of(2026, 11, 21));
+        request.setCommissionRate(new BigDecimal("10"));
+        request.setTruckcharges(new BigDecimal("6"));
+        request.setOtherCharges(new BigDecimal("2"));
+        request.setItems(List.of(item));
+
+        when(supplierRepo.findById(1L)).thenReturn(Optional.of(supplier));
+        when(vegetableRepository.findById(1L)).thenReturn(Optional.of(vegetable));
+        when(commissionPurchaseRepo.save(any(CommissionPurchase.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        CommissionPurchase saved = commissionPurchaseService.addCommissionPurchase(request);
+
+        assertEquals(0, saved.getLaborCharges().compareTo(new BigDecimal("12")));
+        assertEquals(0, saved.getSupplierpayableAmount().compareTo(new BigDecimal("25")));
+        assertEquals("crate", saved.getItems().get(0).getUnits());
+        CommissionResponse response = commissionPurchaseService.convertToResponse(saved);
+        assertEquals(0, response.getLabourcharges().compareTo(new BigDecimal("12")));
+        assertEquals("crate", response.getItems().get(0).getUnits());
+    }
 
     @Test
     void ownerService_shouldReturnSavedOwner() {

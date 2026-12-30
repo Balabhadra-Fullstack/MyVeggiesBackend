@@ -19,4 +19,9 @@ public interface CommissionPurchaseRepo extends JpaRepository<CommissionPurchase
     );
     Page<CommissionPurchase> findBySupplierIdAndPurchaseDateBetweenOrderByPurchaseDateDesc(Long supplierId,LocalDate startDate,LocalDate endDate,Pageable pageable);
      List<CommissionPurchase> findBySupplierIdAndPurchaseDateBetweenOrderByPurchaseDateDesc(Long supplierId,LocalDate startDate,LocalDate endDate);
+    List<CommissionPurchase> findBySupplierIdAndPurchaseDateBeforeOrderByPurchaseDateAscIdAsc(
+            Long supplierId, LocalDate purchaseDate);
+    List<CommissionPurchase> findBySupplierIdAndPurchaseDateBetweenOrderByPurchaseDateAscIdAsc(
+            Long supplierId, LocalDate startDate, LocalDate endDate);
+    List<CommissionPurchase> findBySupplierIdOrderByPurchaseDateAscIdAsc(Long supplierId);
 }

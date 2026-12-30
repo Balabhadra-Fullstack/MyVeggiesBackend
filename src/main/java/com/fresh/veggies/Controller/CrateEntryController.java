@@ -1,8 +1,14 @@
 package com.fresh.veggies.Controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -12,14 +18,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
 
+import com.fresh.veggies.DTO.CrateOptionDTO;
 import com.fresh.veggies.Entity.CrateEntry;
 import com.fresh.veggies.Services.CrateEntryService;
 
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
+@Validated
 @RequestMapping("/api/crate-entry")
 @SecurityRequirement(name = "bearerAuth")
 public class CrateEntryController {
@@ -48,6 +58,24 @@ public class CrateEntryController {
     @GetMapping("/customer/{customerId}")
     public ResponseEntity<List<CrateEntry>> getCrateEntriesByCustomerId(@PathVariable Long customerId) {
         return ResponseEntity.ok(crateEntryService.getCrateEntriesByCustomerId(customerId));
+    }
+
+    @GetMapping("/customer/{customerId}/date-range")
+    public ResponseEntity<Page<CrateEntry>> getCrateEntriesBetweenDates(
+            @PathVariable Long customerId,
+            @RequestParam LocalDate startDate,
+            @RequestParam LocalDate endDate,
+            @Min(0) @RequestParam(defaultValue = "0") int page,
+            @Positive @RequestParam(defaultValue = "30") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return ResponseEntity.ok(
+                crateEntryService.getCrateEntriesBetweenDates(customerId, startDate, endDate, pageable));
+    }
+
+    @GetMapping("/customer/{customerId}/crate-options")
+    public ResponseEntity<List<CrateOptionDTO>> getIssuedCrateOptionsByCustomerId(
+            @PathVariable Long customerId) {
+        return ResponseEntity.ok(crateEntryService.getIssuedCrateOptionsByCustomerId(customerId));
     }
 
     @PutMapping("/update/{id}")

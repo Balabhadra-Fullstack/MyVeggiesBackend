@@ -14,5 +14,10 @@ public interface SupplierPaymentRepo extends JpaRepository<SupplierPayment, Long
 
     Page<SupplierPayment> findBySupplierIdAndPaymentDateTimeBetweenOrderByPaymentDateTimeDesc(
             Long supplierId, LocalDate startDate, LocalDate endDate, org.springframework.data.domain.Pageable pageable);
+    List<SupplierPayment> findBySupplierIdAndPaymentDateTimeBeforeOrderByPaymentDateTimeAscIdAsc(
+            Long supplierId, LocalDate paymentDateTime);
+    List<SupplierPayment> findBySupplierIdAndPaymentDateTimeBetweenOrderByPaymentDateTimeAscIdAsc(
+            Long supplierId, LocalDate startDate, LocalDate endDate);
+    List<SupplierPayment> findBySupplierIdOrderByPaymentDateTimeAscIdAsc(Long supplierId);
 
 }

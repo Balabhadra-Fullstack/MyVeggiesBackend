@@ -11,11 +11,25 @@ public class CrateResponseDTO {
     private BigDecimal CrateTaken;
     private BigDecimal CrateReturned;
     private BigDecimal CrateDue;
-    public CrateResponseDTO(String customername, BigDecimal crateTaken, BigDecimal crateReturned, BigDecimal crateDue) {
+    private BigDecimal TotalCrateAmount;
+    private BigDecimal TotalCrateReturnAmount;
+    private BigDecimal CrateDueAmount;
+
+    public CrateResponseDTO(
+            String customername,
+            BigDecimal crateTaken,
+            BigDecimal crateReturned,
+            BigDecimal crateDue,
+            BigDecimal totalCrateAmount,
+            BigDecimal totalCrateReturnAmount,
+            BigDecimal crateDueAmount) {
         Customername = customername;
         CrateTaken = crateTaken;
         CrateReturned = crateReturned;
         CrateDue = crateDue;
+        TotalCrateAmount = totalCrateAmount;
+        TotalCrateReturnAmount = totalCrateReturnAmount;
+        CrateDueAmount = crateDueAmount;
     }
     
 }

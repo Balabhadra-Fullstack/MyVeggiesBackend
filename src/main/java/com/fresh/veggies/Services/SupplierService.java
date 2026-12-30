@@ -3,6 +3,7 @@ package com.fresh.veggies.Services;
 
 
 import com.fresh.veggies.DTO.SupplierMoneyCalculationRes;
+import com.fresh.veggies.DTO.supplierCommissionMoneyCalcu;
 import com.fresh.veggies.Entity.Supplier;
 import com.fresh.veggies.Exception.SupplierNotFoundException;
 import com.fresh.veggies.Repository.SupplierRepo;
@@ -53,6 +54,9 @@ public class SupplierService {
   public List<SupplierMoneyCalculationRes> searchSupplier(String name) {
         List<SupplierMoneyCalculationRes> suppliers = supplierRepository.searchSupplier(name);
         return suppliers;
+    }
+    public List<supplierCommissionMoneyCalcu> searchCommissionpayment(String name) {
+        return supplierRepository.searchCommissionpayment(name);
     }
     public List<Supplier>search(String name){
         return supplierRepository.search(name);

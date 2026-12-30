@@ -64,6 +64,8 @@ public class PurchaseService {
 
         purchaseItem.setVegetable(vegetable);
         purchaseItem.setKg(itemDTO.getKg());
+        purchaseItem.setPocket(itemDTO.getPocket());
+        purchaseItem.setUnits(itemDTO.getUnits());
         purchaseItem.setPurchasePrice(itemDTO.getPurchasePrice());
         purchaseItem.setPurchase(purchaseEntity);
 
@@ -127,6 +129,8 @@ public class PurchaseService {
 
         purchaseItem.setVegetable(vegetable);
         purchaseItem.setKg(itemDTO.getKg());
+        purchaseItem.setPocket(itemDTO.getPocket());
+        purchaseItem.setUnits(itemDTO.getUnits());
         purchaseItem.setPurchasePrice(itemDTO.getPurchasePrice());
         purchaseItem.setPurchase(existingPurchase);
          BigDecimal itemTotal =
@@ -165,8 +169,11 @@ public class PurchaseService {
         List<PurcahseItemResDTO> item = purchase.getPurchaseItems().stream().map( items-> {
                       PurcahseItemResDTO response= new PurcahseItemResDTO();
                         Vegetable veg=items.getVegetable();
-                      response.setVegetableName(veg.getOdianame());
+                      response.setVegetableName(veg.getName());
+                      response.setVegetableNameInOdia(veg.getOdianame());
                       response.setKg(items.getKg());
+                      response.setPocket(items.getPocket());
+                      response.setUnits(items.getUnits());
                       response.setPurchasePrice(items.getPurchasePrice());
                       response.setTotalAmount(items.getTotalAmount());
                       return response;

@@ -154,7 +154,7 @@ public class ReportExcelService {
 
             String[] headers = {
                     "Purchase ID", "Date", "Supplier", "Vehicle",
-                    "Truck Weight", "Vegetable", "KG",
+                    "Truck Weight", "Vegetable", "Vegetable (Odia)", "KG", "Pocket", "Units",
                     "Purchase Price", "Item Total", "Net Amount"
             };
 
@@ -174,10 +174,13 @@ public class ReportExcelService {
                     setText(row, 3, purchase.getVehicleNumber());
                     setNumber(row, 4, purchase.getTruckWeight());
                     setText(row, 5, item.getVegetableName());
-                    setNumber(row, 6, item.getKg());
-                    setNumber(row, 7, item.getPurchasePrice());
-                    setNumber(row, 8, item.getTotalAmount());
-                    setNumber(row, 9, purchase.getNetAmount());
+                    setText(row, 6, item.getVegetableNameInOdia());
+                    setNumber(row, 7, item.getKg());
+                    setNumber(row, 8, item.getPocket());
+                    setText(row, 9, item.getUnits());
+                    setNumber(row, 10, item.getPurchasePrice());
+                    setNumber(row, 11, item.getTotalAmount());
+                    setNumber(row, 12, purchase.getNetAmount());
                 }
             }
 
@@ -202,9 +205,10 @@ public class ReportExcelService {
 
             String[] headers = {
                     "Purchase ID", "Date", "Supplier", "Truck Number",
-                    "Vegetable", "Quantity", "Rate", "Item Amount",
-                    "Commission", "Truck Charges", "Labour Charges",
-                    "Other Charges", "Supplier Payable"
+                    "Vegetable", "Vegetable (Odia)", "Quantity", "Pocket", "Units",
+                    "Per Pocket Labor Charges", "Rate", "Item Amount", "Commission",
+                    "Commission Amount", "Total Vegetable Amount", "Truck Charges",
+                    "Labour Charges", "Other Charges", "Supplier Payable"
             };
 
             createHeaders(sheet, workbook, headers);
@@ -222,14 +226,20 @@ public class ReportExcelService {
                     setText(row, 2, purchase.getSuppliername());
                     setText(row, 3, purchase.getTrucknumber());
                     setText(row, 4, item.getVegetablename());
-                    setNumber(row, 5, item.getQuantity());
-                    setNumber(row, 6, item.getRate());
-                    setNumber(row, 7, item.getAmount());
-                    setNumber(row, 8, purchase.getCommission());
-                    setNumber(row, 9, purchase.getTruckcharges());
-                    setNumber(row, 10, purchase.getLabourcharges());
-                    setNumber(row, 11, purchase.getOthercharges());
-                    setNumber(row, 12, purchase.getSupplierpayable());
+                    setText(row, 5, item.getVegetableNameInOdia());
+                    setNumber(row, 6, item.getQuantity());
+                    setNumber(row, 7, item.getPocket());
+                    setText(row, 8, item.getUnits());
+                    setNumber(row, 9, item.getPerPocketLaborCharges());
+                    setNumber(row, 10, item.getRate());
+                    setNumber(row, 11, item.getAmount());
+                    setNumber(row, 12, purchase.getCommission());
+                    setNumber(row, 13, purchase.getCommissionAmount());
+                    setNumber(row, 14, purchase.getTotalvegetableamount());
+                    setNumber(row, 15, purchase.getTruckcharges());
+                    setNumber(row, 16, purchase.getLabourcharges());
+                    setNumber(row, 17, purchase.getOthercharges());
+                    setNumber(row, 18, purchase.getSupplierpayable());
                 }
             }
 
@@ -253,8 +263,8 @@ public class ReportExcelService {
             Sheet sheet = workbook.createSheet("Customer Sales");
 
             String[] headers = {
-                    "Sale ID", "Date", "Customer", "Vegetable",
-                    "KG", "Sale Price", "Item Total", "Total Sale Amount"
+                    "Sale ID", "Date", "Customer", "Vegetable", "Vegetable (Odia)",
+                    "KG", "Pocket", "Units", "Sale Price", "Item Total", "Total Sale Amount"
             };
 
             createHeaders(sheet, workbook, headers);
@@ -271,10 +281,13 @@ public class ReportExcelService {
                     setText(row, 1, String.valueOf(sale.getSaleDate()));
                     setText(row, 2, sale.getCustomername());
                     setText(row, 3, item.getVegetableName());
-                    setNumber(row, 4, item.getKg());
-                    setNumber(row, 5, item.getSalePrice());
-                    setNumber(row, 6, item.getTotalAmount());
-                    setNumber(row, 7, sale.getTotalsaleAmount());
+                    setText(row, 4, item.getVegetableNameInOdia());
+                     setNumber(row, 5, item.getKg());
+                     setNumber(row, 6, item.getPocket());
+                     setText(row, 7, item.getUnits());
+                     setNumber(row, 8, item.getSalePrice());
+                     setNumber(row, 9, item.getTotalAmount());
+                     setNumber(row, 10, sale.getTotalsaleAmount());
                 }
             }
 
@@ -311,7 +324,10 @@ public class ReportExcelService {
                     Vegetable vegetable = item.getVegetable();
 
                     response.setVegetableName(vegetable.getName());
+                    response.setVegetableNameInOdia(vegetable.getOdianame());
                     response.setKg(item.getKg());
+                    response.setPocket(item.getPocket());
+                    response.setUnits(item.getUnits());
                     response.setPurchasePrice(item.getPurchasePrice());
                     response.setTotalAmount(item.getTotalAmount());
 
@@ -346,7 +362,11 @@ public class ReportExcelService {
                     CommissionResItemsDTO dto = new CommissionResItemsDTO();
 
                     dto.setVegetablename(item.getVegetable().getName());
+                    dto.setVegetableNameInOdia(item.getVegetable().getOdianame());
                     dto.setQuantity(item.getQuantity());
+                    dto.setPocket(item.getPocket());
+                    dto.setUnits(item.getUnits());
+                    dto.setPerPocketLaborCharges(item.getPerPocketLaborCharges());
                     dto.setRate(item.getRate());
                     dto.setAmount(item.getAmount());
 
@@ -355,7 +375,16 @@ public class ReportExcelService {
                 .toList();
 
         response.setItems(items);
-
+        response.setTotalvegetableamount(purchase.getTotalVegetableAmount());
+        java.math.BigDecimal totalVegetableAmount = purchase.getTotalVegetableAmount() == null
+                ? java.math.BigDecimal.ZERO
+                : purchase.getTotalVegetableAmount();
+        java.math.BigDecimal commissionRate = purchase.getCommissionRate() == null
+                ? java.math.BigDecimal.ZERO
+                : purchase.getCommissionRate();
+        response.setCommissionAmount(totalVegetableAmount
+                .multiply(commissionRate)
+                .divide(java.math.BigDecimal.valueOf(100)));
         return response;
     }
 
@@ -376,7 +405,10 @@ public class ReportExcelService {
                     SaleItemResDTO dto = new SaleItemResDTO();
 
                     dto.setVegetableName(item.getVegitable().getName());
+                    dto.setVegetableNameInOdia(item.getVegitable().getOdianame());
                     dto.setKg(item.getKg());
+                    dto.setPocket(item.getPocket());
+                    dto.setUnits(item.getUnits());
                     dto.setSalePrice(item.getPrice());
                     dto.setTotalAmount(item.getTotalunitprice());
 

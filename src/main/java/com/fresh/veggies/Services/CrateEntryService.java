@@ -1,10 +1,14 @@
 package com.fresh.veggies.Services;
 
+import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.fresh.veggies.DTO.CrateOptionDTO;
 import com.fresh.veggies.Entity.CrateEntry;
 import com.fresh.veggies.Entity.Customer;
 import com.fresh.veggies.Exception.CustomerNotFoundException;
@@ -42,6 +46,17 @@ public class CrateEntryService {
 
     public List<CrateEntry> getCrateEntriesByCustomerId(Long customerId) {
         return crateEntryRepository.findByCustomerId(customerId);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<CrateEntry> getCrateEntriesBetweenDates(
+            Long customerId, LocalDate startDate, LocalDate endDate, Pageable pageable) {
+        return crateEntryRepository.findByCustomerIdAndEntryDateBetweenOrderByEntryDateAscIdAsc(
+                customerId, startDate, endDate, pageable);
+    }
+
+    public List<CrateOptionDTO> getIssuedCrateOptionsByCustomerId(Long customerId) {
+        return crateEntryRepository.findIssuedCrateOptionsByCustomerId(customerId);
     }
 
     @Transactional

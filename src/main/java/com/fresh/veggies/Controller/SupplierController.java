@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.fresh.veggies.DTO.ApiResponse;
 import com.fresh.veggies.DTO.SupplierMoneyCalculationRes;
+import com.fresh.veggies.DTO.supplierCommissionMoneyCalcu;
 import com.fresh.veggies.Entity.Supplier;
 import com.fresh.veggies.Services.SupplierService;
 
@@ -73,6 +74,11 @@ public class SupplierController {
     public ResponseEntity<List<SupplierMoneyCalculationRes>> search(@RequestParam("name") String name){
         List<SupplierMoneyCalculationRes> response= supplierService.searchSupplier(name);
       return ResponseEntity.ok(response);
+    }
+    @GetMapping("/searchCommissionpayment")
+    public ResponseEntity<List<supplierCommissionMoneyCalcu>> searchCommissionpayment(
+            @RequestParam("name") String name) {
+        return ResponseEntity.ok(supplierService.searchCommissionpayment(name));
     }
     @GetMapping("/searchSupplier")
     public ResponseEntity<List<Supplier>>searchSupplier(@RequestParam("name")String name){

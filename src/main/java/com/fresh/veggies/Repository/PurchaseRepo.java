@@ -18,4 +18,8 @@ public interface PurchaseRepo extends JpaRepository<Purchase, Long> {
     );
     Page<Purchase> findBySupplierIdAndEntryDateBetweenOrderByEntryDateDesc(Long supplierId,LocalDate satrtdate,LocalDate endate,Pageable pagebale);
      List<Purchase> findBySupplierIdAndEntryDateBetweenOrderByEntryDateDesc(Long supplierId,LocalDate satrtdate,LocalDate endate);
+    List<Purchase> findBySupplierIdAndEntryDateBeforeOrderByEntryDateAscIdAsc(Long supplierId, LocalDate entryDate);
+    List<Purchase> findBySupplierIdAndEntryDateBetweenOrderByEntryDateAscIdAsc(
+            Long supplierId, LocalDate startDate, LocalDate endDate);
+    List<Purchase> findBySupplierIdOrderByEntryDateAscIdAsc(Long supplierId);
 }

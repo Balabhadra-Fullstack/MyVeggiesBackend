@@ -17,8 +17,10 @@ public class CommissionResponse {
     public String suppliername;
     public String trucknumber;
     public BigDecimal commission;
+    public BigDecimal commissionAmount;
     public LocalDate date;
     public List<CommissionResItemsDTO> items;
+    public BigDecimal totalvegetableamount;
     public BigDecimal truckcharges;
     public BigDecimal labourcharges;
     public BigDecimal othercharges;

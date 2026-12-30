@@ -17,7 +17,7 @@ public class SaleResponseDTO {
     private LocalDate saleDate;
      private List<SaleItemResDTO> saleItems;
      private BigDecimal totalsaleAmount;
-
+private BigDecimal crateCount = BigDecimal.ZERO;
     public SaleResponseDTO(Long saleId, String customername, LocalDate saleDate, List<SaleItemResDTO> saleItems, BigDecimal totalsaleAmount) {
         this.saleId = saleId;
         this.customername = customername;

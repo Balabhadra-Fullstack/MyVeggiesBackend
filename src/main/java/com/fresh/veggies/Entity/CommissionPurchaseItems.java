@@ -1,7 +1,6 @@
 package com.fresh.veggies.Entity;
 
 import java.math.BigDecimal;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
@@ -36,6 +35,9 @@ private CommissionPurchase commissionPurchase;
 @JoinColumn (name = "vegetable_id")
 private Vegetable vegetable;
 private BigDecimal quantity;
+private BigDecimal pocket;
+private BigDecimal perPocketLaborCharges;
 private BigDecimal rate;
+private String units;
 private BigDecimal amount;
 }

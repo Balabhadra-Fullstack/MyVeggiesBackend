@@ -13,6 +13,11 @@ import com.fresh.veggies.Entity.Sale;
 
 public interface SaleRepo extends JpaRepository<Sale, Long> {
     List<Sale> findByCustomerId(Long customerId);
+    List<Sale> findByCustomerIdOrderBySaleDateAscIdAsc(Long customerId);
+    List<Sale> findByCustomerIdAndSaleDateBeforeOrderBySaleDateAscIdAsc(
+            Long customerId, LocalDate startDate);
+    List<Sale> findByCustomerIdAndSaleDateBetweenOrderBySaleDateAscIdAsc(
+            Long customerId, LocalDate startDate, LocalDate endDate);
     List<Sale> findTop3ByCustomerIdOrderBySaleDateDesc(Long customerId);
    public   List <Sale> findTop30ByCustomerIdOrderBySaleDateDesc(Long customerId);
     Page<Sale> findByCustomerIdAndSaleDateBetweenOrderBySaleDateDesc(Long customerId,LocalDate startDate,LocalDate endDate,Pageable pageable);
@@ -40,6 +45,31 @@ public interface SaleRepo extends JpaRepository<Sale, Long> {
         -
         COALESCE((
             SELECT SUM(cr.quantity)
+            FROM CrateReturnEntry cr
+            WHERE cr.customer.id = :customerId
+        ), 0)
+        ,
+
+        COALESCE((
+            SELECT SUM(ce.totalAmount)
+            FROM CrateEntry ce
+            WHERE ce.customer.id = :customerId
+        ), 0),
+
+        COALESCE((
+            SELECT SUM(cr.returnTotal)
+            FROM CrateReturnEntry cr
+            WHERE cr.customer.id = :customerId
+        ), 0),
+
+        COALESCE((
+            SELECT SUM(ce.totalAmount)
+            FROM CrateEntry ce
+            WHERE ce.customer.id = :customerId
+        ), 0)
+        -
+        COALESCE((
+            SELECT SUM(cr.returnTotal)
             FROM CrateReturnEntry cr
             WHERE cr.customer.id = :customerId
         ), 0)
